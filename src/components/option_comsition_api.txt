@@ -1,0 +1,94 @@
+Todo – Crud Using Vue.js  (Just Frontend(localstorage))
+         – Composition API 
+         – Option API
+
+Answer ⇒
+
+    ===> API Styles
+ 
+Vue component can be authored in two different api styles:
+(i) Option API
+(ii) Composition API
+
+  --> (1)Compostion API → 
+
+– With Composition API, we define a component's logic using imported API functions. In SFCs, Composition API is typically used with <script setup>. The setup attribute is a hint that makes Vue perform compile-time transforms that allow us to use Composition API with less boilerplate. For example, imports and top-level variables / functions declared in <script setup> are directly usable in the template
+
+
+Helps reusing logic easily between components using composable functions.
+
+
+Uses reactive references (ref, reactive) and lifecycle hooks (onMounted, watch, etc.)
+
+– Its primary goal is to improve code organization, reusability, and maintainability, especially for complex components.
+– Composition API is typically used with < script setup >
+
+
+(i) ref → ref is used to create a reactive primitive value, like a string, number, or boolean
+
+const count = ref(0)
+Count.value++
+(ii) reactive
+reactive is used to make objects or arrays reactive.
+
+
+Any change in the object or array will automatically update the UI.
+
+(iii) watch
+watch is used to observe changes in a reactive variable or reactive object.
+
+
+When the variable changes, it runs a function automatically.
+
+ 
+
+Code example →
+
+<script setup>
+Import {ref,onMOunted} from ‘vue’
+Const count=ref(0)
+
+Function increment()
+{
+count.value++;
+}
+onMount()=>{
+console.log(‘Something’)
+}
+</script>
+
+
+(2) Option API →
+
+– With Options API, we define a component's logic using an object of options such as data, methods, and mounted. Properties defined by options are exposed on this inside functions, which points to the component instance.
+
+data() → for Reactive state declare
+Methods → for function declare
+Computed → for declare computed properties
+Watch → Variable changes Observe
+Props → for receiving data in component from parent
+Mountend  → Component load howar por kaj korar jonno  
+
+
+– Each block has a specific purpose
+
+
+<script>
+
+Export default{
+data() {
+
+return {count:0}
+}
+,
+methods:{
+
+increment() {this.count ++}
+},
+}
+
+</script>
+
+Difference between Composition and Option api ⇒
+
+separating component logic into options like data, methods, computed, and watch (as in the Options API), the Composition API allows you to group related logic together within the setup() function of a component. This means that all code pertaining to a specific feature or concern can be kept in one place, improving readability and making it easier to manage complex components.
